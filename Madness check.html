@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I want to tell you something! </title>
+<style>
+body {
+display: flex;
+justify-content: center;
+align-items: center;
+height: 100vh;
+background-color: #2C607F;
+font-family: sans-serif;
+}
+.container {
+text-align: center;
+}
+.question {
+font-size: 1.5em;
+margin-bottom: 20px;
+}
+.button {
+padding: 10px 20px;
+font-size: 1em;
+cursor: pointer;
+margin: 10px;
+border: none;
+border-radius: 5px;
+transition: background-color 0.3s;
+}
+#yesButton {
+background-color: #4CAF50;
+color: white;
+}
+#noButton {
+background-color: #f44336;
+color: white;
+position: absolute; /* Essential for moving the button */
+}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="question">Are you a pagol, chagol?</div>
+<button class="button" id="yesButton" onclick="alert('YAYYY! I knew you are a pagol! 🥰!');">Yes</button>
+<button class="button" id="noButton" onmouseover="moveNoButton()">No</button>
+</div>
+<script>
+const noButton = document.getElementById('noButton');
+function moveNoButton() {
+// Get random positions within the viewport
+const x = Math.random() * (window.innerWidth - noButton.offsetWidth);
+const y = Math.random() * (window.innerHeight - noButton.offsetHeight);
+noButton.style.left = `${x}px`;
+noButton.style.top = `${y}px`;
+}
+</script>
+</body>
+</html>
